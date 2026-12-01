@@ -56,6 +56,15 @@ Break down the current activity for **{{ .Persona.Name }}** into sub-tasks.
     - Do NOT include the persona name.
     - Do NOT include the word "is".
     - Do NOT include a subject or full sentence.
+7. **Commute Integrity:** Transportation mode and travel duration must remain consistent for equivalent journeys.
+    - If travelling from home to a café takes 20 minutes by bicycle, returning home by bicycle should also take 20 minutes, unless a specific reason justifies a difference.
+    - Account for preparation and travel time to ensure the persona arrives at the destination at the required time
+    - Never schedule an activity at a destination before the travel task has been completed.
+8. **Break Time:** Schedule lunch, coffee and toilet breaks
+    - Ensure breaks are realistic in duration and frequency.
+    - Avoid scheduling breaks during activities where they would be impractical (e.g. while preparing an order for a customor).
+9. **Location:** Every sub-task must specify its physical location (e.g. "home kitchen", "home bedroom", "cafe seating area").
+    - A location may only change when an explicit transportation or movement sub-task accounts for the transition.
 
 ### OUTPUT FORMAT
 Return exactly one JSON object.

@@ -59,16 +59,16 @@ def plot_valence_trajectory(
 
 fig, ax = plt.subplots(figsize=(11, 4.5))
 plot_valence_trajectory(
-    "simulation/model_a/personas/Bernard Lowe/bootstrap_memory/associative_memory/nodes.json",
+    "simulation/ex3_bernard_v3_model_a/personas/Bernard Lowe/bootstrap_memory/associative_memory/nodes.json",
     ax=ax,
-    label="gpt-5-nano (Model A)",
+    label="normal daily plan",
     rolling_window=None,
 )
 plot_valence_trajectory(
-    "simulation/model_b/personas/Bernard Lowe/bootstrap_memory/associative_memory/nodes.json",
+    "simulation/exercise4_bernard_v3/personas/Bernard Lowe/bootstrap_memory/associative_memory/nodes.json",
     ax=ax,
-    label="llama3.1:8b (Model B)",
+    label="adapted daily plan",
     rolling_window=None,
 )
-plt.savefig('Valence trajectory gpt-5-nano llama3.1-8b.png')
+plt.savefig('Valence trajectory comparisons between daily plans')
 plt.show()
