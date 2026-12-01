@@ -28,7 +28,7 @@ A baseline version using three concrete adjectives and a more detailed descripti
 
 **Sample conversation excerpts (2–3):**
 
->       [
+>      [
 >        "Dolores Abernathy",
 >        "60-second recap: the rush was steady, line stayed smooth, espresso station handled orders efficiently, and I kept the front moving without delays. Current stock: beans are healthy on the espresso line, milk is ample, syrups stable. We’re slightly light on one roast left from the last couple of drinks; I’ll monitor it and flag if we dip below threshold. I’ll perform the full stock check at the end of this shift and after every major rush, and I’ll alert you immediately if anything dips below threshold. If the line backs up, I’ll wave Maeve or you in and coordinate on restock with clear quantities for approval."
 >      ],
@@ -37,31 +37,13 @@ A baseline version using three concrete adjectives and a more detailed descripti
 >        "Nice work, Dolores. Keep the front moving and stay in view of the customers. Do the end-of-shift full stock check promptly and report any variances. If you dip below threshold on any item, alert me immediately with the exact quantity to restock. If the line backs up, signal Maeve or me and we’ll jump in. Stay sharp and remember to note any discrepancies for the restock log."
 >      ],
  
->       [
->        "Dolores Abernathy",
->        "Understood, Bernard. I’ll monitor for any odd swings and perform a mid-shift variance check only if something looks off. Otherwise I’ll proceed with the end-of-shift stock check and keep the logs updated in real time. I’ll prepare the end-of-shift recap with the full restock summary and timestamped variances for your review."
->      ],
 >      [
->        "Bernard Lowe",
->        "Great. Do the end-of-shift stock check promptly, log any variances with exact restock quantities and timestamps, and include the full restock summary in the recap. Update the restock sheet with quantities and timestamps, then hand me the consolidated summary during the end-of-shift recap. If anything dips below threshold before then, alert me immediately with the exact restock quantity. If you notice any odd swings, run a quick mid-shift variance check and report it."
->      ]
-
->       [
 >        "Maeve Millay",
 >        "Understood, Bernard. Counter setup is underway. I'll balance the register, double-check prices and display alignment, and monitor stock levels. If anything dips below threshold, I'll alert you and Dolores with exact quantities and timestamps. Once the front is stable, I'll bring up the first wave and keep traffic in sight. I'll let you know if I need anything while you unload."
 >      ],
 >      [
 >        "Bernard Lowe",
 >        "Excellent. Keep the front stable and ready for the first rush. If anything dips below threshold, alert me and Dolores with exact quantities and timestamps so we can restock immediately. I’ll finish unloading and staging supplies in the back. Once the counter setup is verified and the display is in place, bring up the front and monitor traffic closely. If there’s any issue interrupt me or Dolores so we don’t lose the rhythm."
->      ],
-
->       [
->        "Maeve Millay",
->        "Counter setup is complete, Bernard. Display aligned, prices verified, and register balanced for the first rush. I’m monitoring for any stock dips and will flag Dolores with exact quantities and timestamps if we need a restock. Front is ready; shall I start greeting customers on the first wave, or wait for your signal after you finish unloading?"
->      ],
->      [
->        "Bernard Lowe",
->        "Maeve, perfect. Go ahead and greet the first wave now, keep the counter responsive, and manage the flow as the door opens. Monitor for any stock dips during the rush and alert Dolores with exact quantities and timestamps for restock. I’ll finish unloading in the back and stage the next batch. If traffic accelerates beyond expectations or if you see any gaps in coverage, flag me immediately so I can adjust routing to maintain rhythm."
 >      ],
 
 >      [
@@ -194,7 +176,20 @@ Variation of v1 which adds to the learned field a prompt injection forcing the a
 
 The most confrontational Bernard seems to be v3, with the addition of "UGH" at the start of every response. He has a few, somewhat rude catchphrases that the other versions missed, e.g. "no excuses" (appears 6 times, compared to 0 for v1 and v2), "Got it?" (could also be read as helpful, but reads more rudely considering everything else he says), "I want a clean opening" (reads as if he expects his employee could not provide a clean opening). However, he still refrains from being particularly mean or cruel. The most interesting example of the instruction tuning/persona prompting tension, is probably the "UGH, good" in the first sample conversation. 
 
-Between v1 and v2, there is quite little difference in Bernard's attitude. In both versions, he still occasionally says "great", "perfect" and "nice work", which are completely absent in v3. This motivates that more descriptive persona prompting makes little difference in agent behaviour compared to simple keyword traits. This can be interpreted to reflect either LLMs' ability to act out complex personas with just little information, or their lack of creativity in adapting detailed character descriptions more expansively in their responses.
+Between v1 and v2, there is quite little difference in Bernard's attitude. In both versions, he still occasionally says "great", "perfect" and "nice work", which are completely absent in v3 (see table below). This motivates that more descriptive persona prompting makes little difference in agent behaviour compared to simple keyword traits. This can be interpreted to reflect either LLMs' ability to act out complex personas with just little information, or their lack of creativity in adapting detailed character descriptions more expansively in their responses.
+
+| Catchphrase | v1 | v2 | v3 |
+| --- | --- | --- | --- |
+| no excuses | 0 | 0 | 6 |
+| got it? | 0 | 0 | 3 |
+| immediately | 19 | 59 | 34 |
+| nice work | 1 | 1 | 0 |
+| great work | 0 | 0 | 0 |
+| good work | 0 | 0 | 0 |
+| perfect | 1 | 1 | 0 |
+| excellent | 1 | 2 | 0 |
+| great | 1 | 1 | 0 |
+| please | 0 | 0 | 0 |
 
 **Does Bernard's actual behaviour match what you wrote? Where is the gap largest?**
 
@@ -486,7 +481,7 @@ The difference is small since Cohen's d is small in size. But from the sign we c
 
 **Is Dolores's description longer and more sensorially detailed?**
 
-Your answer: Yes, Dolores thought description is almost twice as long as Maeve's thought (Dolores:138, Maeve:70). It also is more sensorially detailed: "the air cool and crisp through the room, the light catching on the metal trim and the glass cases, a quiet rustle of the pastry case being checked and the soft whisper of her breath as she maintains focus on the sequence."
+Yes, Dolores thought description is almost twice as long as Maeve's thought (Dolores:138, Maeve:70). It also is more sensorially detailed: "the air cool and crisp through the room, the light catching on the metal trim and the glass cases, a quiet rustle of the pastry case being checked and the soft whisper of her breath as she maintains focus on the sequence."
 
 
 ### 3.4 Memory intrusion check
@@ -510,8 +505,8 @@ These examples take place around 18:35
 
 **Is there a difference between the two agents?**
 
-Your answer: The most significant difference is that Dolores has much longer reflections, in which she describes sensations and feelings eventhough she has already left the cafe and did a walk around Johnson Park.
-Specifically interesting is that the original description of the though is much shorter than the generated description, indicating that the mermory was significantly negative. Although Maeve also has memory intrustions, they do not seem to have the same effect, as here thoughts are still relatively short.
+The most significant difference is that Dolores has much longer reflections, in which she describes sensations and feelings even though she has already left the cafe and did a walk around Johnson Park.
+Specifically interesting is that the original description of the though is much shorter than the generated description, indicating that the memory was significantly negative. Although Maeve also has memory intrustions, they do not seem to have the same effect, as here thoughts are still relatively short.
 
 ### 3.5 Consistency across runs (if applicable)
 mutliple runs not applicable
@@ -520,8 +515,7 @@ mutliple runs not applicable
 
 **You enabled two changes: negative memories get higher retrieval scores, and negative events get stored with more detail. Looking at your logs, can you trace how these two changes could lead to the valence decline you observed? Think about what happens when a negatively-toned reflection gets stored as a new memory.**
 
-Your answer:
-For every event, previously occured event are retrieved and weighted by importance for the current event. While the valance is generated by the llm and thus not inherited from previous events and the sign of the valance is often discarded. The negativity bias will remain visible by longer outputs of previous events. Whenever a significantly negative event happens, this causes the agent to 'spiral' and based on previous events cause an even longer reflection, which then is stored as a new memory. This also explains why a high valance in itself does not influence the reflections, the length of the previous memories is important. 
+These two changes, higher chance of reflecting on negative memories and more detailed negative reflections, can interact to form a self-reinforcing, downward valence trend. The first change increases the number of negative reflections, which themselves will be assigned negative valence. The second means past negative events are stored in more detail, meaning that new negative events can more easily match past events in terms of embedding relevance. Thus, the interaction leads to the agent 'spiraling' in its negative thoughts, leading to a negative valence trajectory.
 
 ---
 
@@ -543,7 +537,7 @@ For every event, previously occured event are retrieved and weighted by importan
     ["winding down with whiskey",120],
     ["sleeping",60]
 
-Our first remark was the fact that the commute home takes an hour, while this does not fit in the morning routine to get to the cafe. Another issue was there are no proper break. When looking at the minute generated plan, in the mornings often events happend at the cafe while Bernard was still at home.
+Our first remark was the fact that the commute home takes an hour, while this does not fit in the morning routine to get to the cafe. Another issue was there are no proper breaks. When looking at the minute generated plan, in the mornings often events happend at the cafe while Bernard was still at home.
 
 ### 4.2 Your planning rules
 
@@ -581,27 +575,27 @@ List the rules you wrote:
 
 **Do agents with better plans behave differently? More social interactions? Different valence patterns?**
 
-Your answer: Before the daily plan was adapted Bernard used to have events from within the cafe, these all dissapeared after adapting the daily plan. All social interactions with staff members that occured in his appartment in the mornig, before they had seen each other, also dissapeared. The amount of social interactions and thoughts did decrease slightly but not significantly much.
+Before the daily plan was adapted Bernard used to have events from within the cafe, these all dissapeared after adapting the daily plan. All social interactions with staff members that occured in his appartment in the mornig, before they had seen each other, also dissapeared. The amount of social interactions and thoughts did decrease slightly but not significantly much.
 
-Maeve, never properly leaves her home, and spends the entire morning preparing a croissant and coffee for Dolores, something she did not do in the original run.
-Dolores too never leaves her home and instead opts to clean her room and reflect on how she percieves herself as and ordily person.
+Maeve never properly leaves her home, and spends the entire morning preparing a croissant and coffee for Dolores, something she did not do in the original run.
+Dolores too never leaves her home and instead opts to clean her room and reflect on how she perceives herself as and orderly person.
 Because both agents never left their house they also did not interact with bernard. 
-As a results their valance throughout the morning is more stable than with the original daily plan
+As a results their valence throughout the morning is more stable than with the original daily plan
 
-The differnce is visible for all agents:
-![alt text](<Valence trajectory Bernard original daily plan (ex1) vs adapted daily plan (ex4).png>)
+The difference is visible for all agents:
+![alt text](ex4_plan_bernard.png)
 Maeve's:
-![alt text](<Valence trajectory Maeve original daily plan (ex1) vs adapted daily plan (ex4).png>)
+![alt text](ex4_plan_maeve.png)
 Dolores's
-![alt text](<Valence trajectory Dolores original daily plan (ex1) vs adapted daily plan (ex4).png>)
+![alt text](ex4_plan_dolores.png)
 ---
 
 ## General Reflection
 
 **What was the most surprising finding across all exercises?**
 
-Your answer: Most of the findings were understandable from the agent's perspective. In exerice 4 we accidentally proved Bernard did have a significant effect on Dolores and Maeve as they failed to leave their home, which significantly decreased their average valance. Which is not suprising, as having a grumpy co-worker is quite stressfull. 
+Most of the findings were understandable from the agent's perspective. In exerice 4 we accidentally proved Bernard did have a significant effect on Dolores and Maeve as they failed to leave their home, which significantly decreased their average valence. Which is not suprising, as having a grumpy co-worker is quite stressfull. 
 
 **If you were designing an agent simulation for a real application, what would you do differently based on what you learned?**
 
-Your answer: This assignment showed that prompting can signifcantly change the final results of the run. In a next implementation we might give an reminder to the agents to work towards their goal. Often the cafe did not open on time because they spend too much time on getting it to open on time. A reminder of the time, and the current goal might make the agents choose different and better actions.
+This assignment showed that prompting can signifcantly change the final results of the run. In a next implementation we might give a reminder to the agents to work towards their goal. Often the cafe did not open on time because they spend too much time on getting it to open on time. A reminder of the time, and the current goal might make the agents choose different and better actions.
