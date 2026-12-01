@@ -57,6 +57,10 @@ def plot_valence_trajectory(
     return ax, df
 
 
+
+
+
+# PLOT
 fig, ax = plt.subplots(figsize=(11, 4.5))
 plot_valence_trajectory(
     "simulation/ex3_bernard_v3_model_a/personas/Bernard Lowe/bootstrap_memory/associative_memory/nodes.json",
